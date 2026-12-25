@@ -1,0 +1,9 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: ExtensionDefinition
+metadata:
+  name: blog-analysis-interaction-filter
+spec:
+  className: run.halo.bloganalysis.track.InteractionWebFilter
+  extensionPointName: additional-webfilter
+  displayName: 部落格分析：互動統計
+  description: 記錄讀者成功按讚與留言，用於閱讀漏斗。

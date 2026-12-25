@@ -1,0 +1,31 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-blog-analysis-collect
+  labels:
+    halo.run/role-template: "true"
+    halo.run/hidden: "true"
+    rbac.authorization.halo.run/aggregate-to-anonymous: "true"
+rules:
+  - apiGroups: ["api.blog-analysis.halo.run"]
+    resources: ["events"]
+    verbs: ["create"]
+---
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-blog-analysis-view
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "部落格分析"
+    rbac.authorization.halo.run/display-name: "查看部落格分析"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:blog-analysis:view"]
+rules:
+  - apiGroups: ["console.api.blog-analysis.halo.run"]
+    resources: ["report", "suggestions"]
+    verbs: ["get", "list"]
+  - apiGroups: ["console.api.blog-analysis.halo.run"]
+    resources: ["drafts"]
+    verbs: ["create"]

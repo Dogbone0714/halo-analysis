@@ -1,0 +1,43 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: blog-analysis-settings
+spec:
+  forms:
+    - group: tracking
+      label: 訪客統計
+      formSchema:
+        - $formkit: checkbox
+          name: enabled
+          label: 開啟訪客統計
+          value: true
+          help: 關閉後不再收集新的瀏覽紀錄，既有資料仍可查看。
+        - $formkit: checkbox
+          name: excludeAdmins
+          label: 排除管理員的瀏覽
+          value: true
+          help: 登入後台的帳號瀏覽前台時不計入，並會記住這個瀏覽器，登出後也不計入。只有一般讀者角色的帳號仍會計入。
+        - $formkit: textarea
+          name: excludePaths
+          label: 不統計的頁面
+          rows: 4
+          value: ""
+          placeholder: "每行一個路徑開頭，例如：\n/preview"
+        - $formkit: select
+          name: ipSource
+          label: 訪客 IP 來源
+          value: AUTO
+          options:
+            - label: 自動判斷（建議）
+              value: AUTO
+            - label: Cloudflare（CF-Connecting-IP）
+              value: CLOUDFLARE
+            - label: Halo 判定的連線 IP
+              value: HALO
+          help: 自動判斷會在經過 Cloudflare 時使用 Cloudflare 提供的 IP，其他情況使用 Halo 判定的 IP。
+        - $formkit: number
+          name: ipRetentionDays
+          label: IP 保留天數
+          value: 180
+          min: 0
+          help: 超過天數後清除 IP，瀏覽統計仍會保留。填 0 表示永久保留。IP 屬於個人資料，請在隱私權政策告知讀者。
