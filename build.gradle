@@ -43,6 +43,9 @@ test {
 }
 
 node {
+    // 自動下載固定版本，建置時不必另外安裝 Node.js 與 pnpm
+    download = true
+    version = '22.21.1'
     nodeProjectDir = file('ui')
     pnpmVersion = '10.12.1'
 }

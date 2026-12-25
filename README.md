@@ -147,7 +147,7 @@
 
 ## 自行建置
 
-需求：JDK 21、Node.js 22。
+需求：JDK 21。Node.js 與 pnpm 會在建置時自動下載。
 
 ```bash
 ./gradlew build
