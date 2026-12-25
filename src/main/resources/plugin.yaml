@@ -1,0 +1,25 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: blog-analysis
+spec:
+  enabled: true
+  requires: ">=2.28.0"
+  pluginDependencies:
+    # 選用：安裝官方 MCP Server 外掛時，自動提供分析工具並可呼叫其他外掛的工具
+    mcp-server?: ">=1.3.0 & <2.0.0"
+  version: ${version}
+  author:
+    name: dogbone0714
+    website: https://github.com/dogbone0714
+  logo: logo.svg
+  homepage: https://github.com/dogbone0714/halo-analysis
+  repo: https://github.com/dogbone0714/halo-analysis
+  issues: https://github.com/dogbone0714/halo-analysis/issues
+  displayName: "部落格分析"
+  description: "在後台查看流量成長曲線、閱讀漏斗、內容金字塔、讀者來源與寫作建議，並可透過官方 MCP Server 讓 AI 取用。資料只存在自己的主機。"
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/dogbone0714/halo-analysis/blob/main/LICENSE"
+  settingName: blog-analysis-settings
+  configMapName: blog-analysis-configmap
